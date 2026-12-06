@@ -8,3 +8,6 @@ personal
 # vs code
 .venv
 __pycache__
+
+# images
+graph_image_processing/images/*
