@@ -2,8 +2,8 @@ import random
 import time
 import math
 import sqlite3
-import api
-import filling_skin_data as fd
+from . import api
+from . import filling_skin_data as fd
 
 all_collections = ['Splash', 'Project_z9', 'Rival', 'Hot_winter_party_2023', 'Fable', 'Space_vision', 'Sunstrike', 'Frosty_chaos', 'Vibe', 'Dragon_rise', 'Event5years', 'Winter_fun_2022', 'Rainbow', 'Chameleon', 'Reforged', 'Halloween_2020', 'Assistance', 'Competitive', 'Nightmare', 'Collaboration', 'Revenge', 'Standoff_2', 'Sharp', 'Prey', 'Newyear2020', 'Esports', 'Kitsune_dreams', 'Flow', 'Scorpion', 'Outcast', 'Revival', 'Fun_and_sun', 'Nameless', 'Origin', 'Project_pandora', 'Shine', 'Joy', 'New_year_2021', 'Furious', 'Legends', 'Event2years', 'Halloween_2019', 'Fireborn', 'Subjectx', 'Empire', 'Dynasty', 'Cursed_souls', 'Travelers_bag', 'Event4years']
 prefered_collections = ['Rival', 'Empire', 'Revenge', 'Halloween_2020', 'Sharp', 'Fable', 'Fireborn', 'Scorpion', 'Nightmare', 'Prey', 'Newyear2020', 'Space_vision', 'Sunstrike', 'Subjectx', 'Reforged', 'Assistance', 'Competitive', 'Fun_and_sun', 'Kitsune_dreams', 'Event2years', 'Esports', 'Furious', 'Halloween_2019', 'Origin', 'Outcast']
@@ -203,7 +203,7 @@ def record_skin_prices_from_collection(cursor, collection_name, check = True):
     for skin in api.get_skin_info():
         if skin['Collection'] == collection_name:
             record_skin_prices_history(cursor, skin['name'])
-    
+
 
 """ DELETE """
 
@@ -248,14 +248,13 @@ def main():
     conn = sqlite3.connect("database.db")
     cur = conn.cursor()
 
+    delete(cur)
     """setup(cur)
     for collection in all_collections:
         add_skins_by_collection(cur, collection)
         record_skin_prices_from_collection(cur, collection, check = False)
         conn.commit()
         time.sleep(random.uniform(0.4, 0.6))"""
-
-    
 
     conn.commit()
     cur.close()
