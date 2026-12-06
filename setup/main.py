@@ -223,6 +223,11 @@ def delete_prices_from_collection(cursor, collection_name, check = True):
     cursor.execute("DELETE FROM skin_prices WHERE skin_name IN (SELECT skin_name FROM skins WHERE collection_name = ?)", (collection_name,))
 
 
+def delete_all_prices(cursor):
+    print(f'deleting all skin prices')
+    cursor.execute("DELETE FROM skin_prices")
+
+
 """ CONFIGS """
 
 def setup(cursor):
@@ -231,20 +236,26 @@ def setup(cursor):
     add_all_collections(cursor)
     add_all_types(cursor)
 
+def delete(cursor):
+    api.fetch_skin_list()
+    api.fetch_skin_info()
+    delete_all_prices(cursor)
+
 
 """ MAIN """
-
 
 def main():
     conn = sqlite3.connect("database.db")
     cur = conn.cursor()
 
-    setup(cur)
+    """setup(cur)
     for collection in all_collections:
         add_skins_by_collection(cur, collection)
         record_skin_prices_from_collection(cur, collection, check = False)
         conn.commit()
-        time.sleep(random.uniform(0.4, 0.6))
+        time.sleep(random.uniform(0.4, 0.6))"""
+
+    
 
     conn.commit()
     cur.close()
