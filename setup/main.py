@@ -244,7 +244,7 @@ def delete(cursor):
 
 """ MAIN """
 
-def main():
+def main(): # to-do add data from https://standoff2markettracker.com/
     conn = sqlite3.connect("database.db")
     cur = conn.cursor()
 
